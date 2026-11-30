@@ -8,7 +8,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(root, 'site-data');
 const rawDataDir = path.join(root, 'data');
 const port = Number(process.env.PORT || 4173);
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.json':'application/json; charset=utf-8' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png' };
 await mkdir(rawDataDir, { recursive: true });
 await syncSanitizedData(root);
 const rawDataWatcher = watchRawData(root);
