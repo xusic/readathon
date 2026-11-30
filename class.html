@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>Class | Yu Ming Readathon 2026</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page-shell class-page">
+    <nav class="class-topbar" aria-label="Page navigation">
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to home</a>
+      <a class="quiet-link" href="https://yuming.pledgestar.com/FamilySignIn/" target="_blank" rel="noopener noreferrer">Open PledgeStar <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens PledgeStar sign-in in a new tab)</span></a>
+    </nav>
+
+    <header class="panel class-header">
+      <div>
+        <p id="classCampus" class="eyebrow">YU MING READATHON 2026</p>
+        <h1 id="classTitle">Loading class…</h1>
+        <p id="classSummary" class="class-summary"></p>
+      </div>
+      <label class="class-switch"><span>Jump to another class</span><select id="classSwitch"></select></label>
+    </header>
+
+    <div id="classContent" hidden>
+      <section class="panel class-challenge" aria-labelledby="classChallengeTitle">
+        <div class="class-challenge-copy">
+          <h2 id="classChallengeTitle">80-80 challenge <span id="challengeMetBadge" class="met-badge" hidden>✓ Met</span></h2>
+          <p class="challenge-rule"><b>80%</b> of students logging minutes <b>or</b> <b>80</b> pledges.</p>
+        </div>
+        <div class="class-rings">
+          <div id="readersRing" class="challenge-ring" role="img" aria-label="">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="50"/><circle id="readersRingProgress" class="ring-progress" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="0 100"/></svg>
+            <div class="ring-label"><strong id="readersRingValue">—</strong><span id="readersRingSub">reading</span></div>
+          </div>
+          <span class="ring-or" aria-hidden="true">or</span>
+          <div id="pledgesRing" class="challenge-ring" role="img" aria-label="">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="50"/><circle id="pledgesRingProgress" class="ring-progress" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="0 100"/></svg>
+            <div class="ring-label"><strong id="pledgesRingValue">—</strong><span>of 80 pledges</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="standings" class="panel roster" aria-labelledby="rosterTitle">
+        <div class="roster-head">
+          <div>
+            <h2 id="rosterTitle">Students</h2>
+            <p id="rosterSub" class="roster-sub"></p>
+          </div>
+          <div class="sort-toggle" role="group" aria-label="Sort students by">
+            <button type="button" class="sort-button" data-sort="minutes" aria-pressed="true">Most minutes</button>
+            <button type="button" class="sort-button" data-sort="pledges" aria-pressed="false">Most pledges</button>
+          </div>
+        </div>
+        <p id="prizeNote" class="prize-note"><span class="prize-pill">1st</span> Top 3 in minutes and top 3 in pledges in this grade qualify for an individual prize. <span class="mine-swatch" aria-hidden="true"></span> Shaded rows are in this class.</p>
+        <div class="table-wrap">
+          <table class="roster-table">
+            <thead><tr><th scope="col">#</th><th scope="col">Student</th><th scope="col">Class</th><th scope="col" class="right" data-col="minutes">Minutes</th><th scope="col" class="right" id="newMinutesHeader">New</th><th scope="col" class="right" data-col="pledges">Pledges</th></tr></thead>
+            <tbody id="rosterBody"></tbody>
+          </table>
+        </div>
+        <p id="rosterNote" class="roster-note"></p>
+      </section>
+    </div>
+
+    <section id="classNotFound" class="panel class-not-found" hidden>
+      <h2>We couldn&rsquo;t find that class</h2>
+      <p>Pick your class from the list above, or head <a href="/">back to home</a>.</p>
+    </section>
+  </main>
+  <footer><span>Small steps. Big stories.</span><span class="last-updated">Last updated: <time id="latestDate">—</time></span></footer>
+  <script src="/common.js"></script>
+  <script src="/class.js"></script>
+</body>
+</html>

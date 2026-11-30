@@ -35,43 +35,58 @@
       </article>
     </section>
 
-    <nav class="dashboard-tabs" role="tablist" aria-label="Readathon information">
-      <button id="minutesTab" class="dashboard-tab" type="button" role="tab" aria-selected="true" aria-controls="dashboardView">Reading minutes</button>
-      <button id="pledgesTab" class="dashboard-tab" type="button" role="tab" aria-selected="false" aria-controls="dashboardView">Pledges</button>
-    </nav>
-
-    <div id="dashboardView" role="tabpanel" aria-labelledby="minutesTab">
-    <article class="panel filter-panel">
-      <div class="section-heading"><div><h2>Explore readers</h2></div><span class="filter-symbol">⌕</span></div>
-      <label>Campus<select id="campusFilter"><option value="">All campuses</option><option>MLK</option><option>Chestnut</option><option>Adeline</option><option>Carolyn</option></select></label>
-      <label>Grade<select id="gradeFilter" disabled><option value="">All grades</option></select></label>
-      <label>Class<select id="classFilter" disabled><option value="">All classes</option></select></label>
-      <button id="resetFilters" class="text-button">Reset filters</button>
-    </article>
-
-    <section id="contentGrid" class="content-grid">
-      <article class="panel chart-panel">
-        <div class="section-heading"><div><h2 id="chartTitle">Reading minutes by class</h2></div></div>
-        <div id="minutesCharts">
-          <div class="chart-subsection"><div class="chart-subtitle"><strong class="chart-subtitle-title">Total reading minutes by class</strong><span>Latest cumulative totals</span></div><div id="classMinutesChart" class="class-chart-scroller"><div class="empty-state">Class reading totals will appear here.</div></div></div>
-          <div class="chart-subsection"><div class="chart-subtitle"><strong class="chart-subtitle-title">Class participation</strong><span>Goal: 80% of enrolled students</span></div><div id="participationChart" class="class-chart-scroller"><div class="empty-state">Class participation will appear here.</div></div></div>
+    <section class="panel class-picker" aria-labelledby="classPickerLabel">
+      <div class="class-picker-row">
+        <div class="class-picker-copy">
+          <h2 id="classPickerLabel">Choose your class</h2>
+          <p id="classPickerHint" class="class-picker-hint">Pick your class once and we&rsquo;ll remember it on this device. You can switch classes here anytime.</p>
         </div>
-        <div id="pledgeCharts" hidden>
-          <div class="chart-subtitle pledge-chart-heading"><span>Total pledges per class</span><span>Goal: 80 per class<span id="pledgeScrollHint" hidden> · Scroll to see all classes</span></span></div>
-          <div id="pledgeClassChart" class="class-chart-scroller"><div class="empty-state">Class pledge totals will appear here.</div></div>
+        <select id="classSelect" aria-labelledby="classPickerLabel"><option value="">Choose a class…</option></select>
+      </div>
+      <div id="myClassBody" class="my-class-body" hidden>
+        <div class="class-challenge-copy">
+          <h3 class="my-class-heading">80-80 challenge <span id="challengeMetBadge" class="met-badge" hidden>✓ Met</span></h3>
+          <p class="challenge-rule"><b>80%</b> of students logging minutes <b>or</b> <b>80</b> pledges.</p>
+          <a id="classPageLink" class="class-page-button" href="/">See full class page <span aria-hidden="true">→</span></a>
         </div>
-      </article>
+        <div class="class-rings">
+          <div id="readersRing" class="challenge-ring" role="img" aria-label="">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="50"/><circle id="readersRingProgress" class="ring-progress" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="0 100"/></svg>
+            <div class="ring-label"><strong id="readersRingValue">—</strong><span id="readersRingSub">reading</span></div>
+          </div>
+          <span class="ring-or" aria-hidden="true">or</span>
+          <div id="pledgesRing" class="challenge-ring" role="img" aria-label="">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="50"/><circle id="pledgesRingProgress" class="ring-progress" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="0 100"/></svg>
+            <div class="ring-label"><strong id="pledgesRingValue">—</strong><span>of 80 pledges</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="panel leaderboard-panel">
-      <div class="section-heading leaderboard-heading"><div><p class="eyebrow">CELEBRATING OUR READERS</p><h2 id="leaderboardTitle">Top 10 readers</h2></div><span id="leaderboardLabel" class="scope-pill">Schoolwide</span></div>
-        <div class="table-wrap"><table><thead><tr><th>RANK</th><th>READER</th><th>CLASS</th><th>CAMPUS</th><th>GRADE</th><th id="totalMetricHeader" class="right">TOTAL MINUTES</th><th id="changeMetricHeader" class="right">NEW MINUTES</th></tr></thead><tbody id="leaderboardBody"><tr><td colspan="7" class="table-empty">Student leaders will appear here as reading gets underway.</td></tr></tbody></table></div>
+    <section id="prizeRace" class="panel prize-race" aria-labelledby="prizeRaceTitle" hidden>
+      <div class="prize-race-head">
+        <div>
+          <h2 id="prizeRaceTitle">Prize race</h2>
+          <p class="roster-sub">Top 3 in minutes and top 3 in pledges win individual prizes.</p>
+        </div>
+        <a id="standingsLink" class="class-link" href="/">See full standings <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="prize-columns">
+        <div><h3 class="prize-column-title">Most minutes</h3><ol id="prizeMinutes" class="board-list"></ol></div>
+        <div><h3 class="prize-column-title">Most pledges</h3><ol id="prizePledges" class="board-list"></ol></div>
+      </div>
     </section>
-    </div>
 
+    <section class="panel all-classes">
+      <details>
+        <summary><span>All classes</span><span class="summary-hint">Jump to any class page</span></summary>
+        <div id="allClasses" class="campus-columns"></div>
+      </details>
+    </section>
   </main>
   <footer><span>Small steps. Big stories.</span><span class="last-updated">Last updated: <time id="latestDate">—</time></span></footer>
-  <script src="app.js"></script>
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
 

@@ -17,6 +17,10 @@
     {
       "source": "/readathon",
       "destination": "/index.html"
+    },
+    {
+      "source": "/:slug((?:car|che|ade|mlk)-[a-z0-9-]+)",
+      "destination": "/class.html"
     }
   ],
   "trailingSlash": false
