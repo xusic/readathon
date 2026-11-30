@@ -2,3 +2,6 @@
 data/*.csv
 data/.student-id-key
 
+
+# macOS folder metadata
+.DS_Store
