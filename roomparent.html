@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>Room parent toolkit | Yu Ming Readathon 2026</title>
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page-shell roomparent-page">
+    <nav class="class-topbar" aria-label="Page navigation">
+      <a class="back-link" href="/readathon" data-home><span aria-hidden="true">←</span> Back to home</a>
+      <div class="topbar-actions">
+        <a class="help-link" href="https://drive.google.com/file/d/1UfnciPrC9X4zpblY9CLtP14eCRc2eiFT/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">How it works <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </nav>
+
+    <section class="panel class-picker" aria-labelledby="rpPickerLabel">
+      <div class="class-picker-row">
+        <div class="class-picker-copy">
+          <h1 id="rpPickerLabel" class="rp-title">Room parent toolkit</h1>
+          <p class="class-picker-hint">Choose your class to get a ready-to-send WhatsApp update with the latest numbers. We&rsquo;ll remember your class on this page.</p>
+        </div>
+        <select id="rpClassSelect" aria-labelledby="rpPickerLabel"><option value="">Choose a class…</option></select>
+      </div>
+    </section>
+
+    <section id="composer" class="panel composer" aria-labelledby="composerTitle" hidden>
+      <div class="composer-head">
+        <div>
+          <h2 id="composerTitle">Your message</h2>
+          <p id="composerSub" class="roster-sub">Edit anything you like, then copy it into WhatsApp.</p>
+        </div>
+        <button id="resetPost" type="button" class="text-button">Reset message</button>
+      </div>
+      <label class="visually-hidden" for="post">Message to send</label>
+      <textarea id="post" class="post-editor" rows="14" spellcheck="true"></textarea>
+      <div class="composer-actions">
+        <button id="copyPost" type="button" class="copy-button">Copy message</button>
+        <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="composer-tip">Tip: in WhatsApp, text between *asterisks* shows up <b>bold</b>.</p>
+    </section>
+  </main>
+  <footer><span>Small steps. Big stories.</span><span class="last-updated">Last updated: <time id="latestDate">—</time></span></footer>
+  <script src="/common.js"></script>
+  <script src="/roomparent.js"></script>
+</body>
+</html>

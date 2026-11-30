@@ -35,8 +35,9 @@ const server=http.createServer(async (req,res)=>{
     let pathname=decodeURIComponent(url.pathname);
     const normalizedPath=pathname.replaceAll('\\','/');
     if(normalizedPath==='/data'||normalizedPath.startsWith('/data/'))return send(res,403,'Raw source data is not served.');
-    // Match the Vercel rewrites: /readathon is the home page, /{campus}-{animal} is a class page.
+    // Match the Vercel rewrites: /readathon is the home page, /roomparent the room parent toolkit, /{campus}-{animal} a class page.
     if(pathname==='/readathon') pathname='/index.html';
+    else if(pathname==='/roomparent') pathname='/roomparent.html';
     else if(/^\/(car|che|ade|mlk)-[a-z0-9-]+$/i.test(pathname)) pathname='/class.html';
     if(pathname==='/' || pathname.endsWith('/')) pathname += 'index.html';
     const filePath=path.resolve(root,`.${pathname}`);
