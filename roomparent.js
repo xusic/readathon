@@ -1,4 +1,4 @@
-// Room parent toolkit (/roomparent): pick a class, get an editable WhatsApp message, copy it.
+// Room parent toolkit (/roomparent): pick a class, get editable WhatsApp and ParentSquare posts, copy them.
 // The class choice is remembered for this page only (separate from the home page's "My class").
 const RP_CLASS_STORAGE_KEY = 'yu-ming-readathon-roomparent-class-v1';
 const REGISTER_URL = 'pledgestar.com/yuming';
@@ -50,35 +50,90 @@ function buildPost(stats, days) {
   return lines.join('\n');
 }
 
+// ---------- ParentSquare: plain text (no WhatsApp *bold*), subject leads with days left ----------
+function endDateLabel(endIso) {
+  if(!readathonEndDate) return '';
+  const [y,m,d]=endIso.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+}
+function buildSubject(stats, days) {
+  const goal=stats.met?`the ${stats.className} class met the 80-80 challenge!`:`help the ${stats.className} class reach the 80-80 challenge`;
+  if(days===null) return `Readathon: ${goal.charAt(0).toUpperCase()+goal.slice(1)}`;
+  if(days<0) return `Thank you for a great Readathon, ${stats.className} families!`;
+  if(days===0) return `Last day of the Readathon: ${goal}`;
+  return `${plural(days,'day','days')} left in the Readathon: ${goal}`;
+}
+function buildBody(stats, days) {
+  const needReaders=Math.max(0,Math.ceil(stats.totalStudents*CHALLENGE_PARTICIPATION/100)-stats.readers);
+  const needPledges=Math.max(0,CHALLENGE_PLEDGES-stats.pledges);
+  const pct=Math.round(stats.participation);
+  const asOf=currentDate()?` (as of ${prettyDate(currentDate())})`:'';
+  const ends=endDateLabel(readathonEndDate);
+  const timing=days===null?'The Yu Ming Readathon is in its final days!'
+    : days<0?'The Yu Ming Readathon has wrapped up. Thank you to every reader and family!'
+    : days===0?`Today${ends?`, ${ends},`:''} is the last day of the Yu Ming Readathon!`
+    : `The Yu Ming Readathon ends ${ends}. That's only ${plural(days,'day','days')} left!`;
+  const lines=[`Hi ${stats.className} families,`,'',timing,''];
+  if(stats.met) {
+    lines.push(`Our class has met the 80-80 challenge! Thank you for all the reading and support.`,
+      `- Reading: ${stats.readers} of ${stats.totalStudents} students are logging minutes (${pct}%)`,
+      `- Pledges: ${stats.pledges} so far`,'',`Let's keep the reading going!`);
+  } else {
+    lines.push(`Our class is working toward the 80-80 challenge${asOf}:`,
+      `- Reading: ${stats.readers} of ${stats.totalStudents} students are logging minutes (${pct}%). We need ${plural(needReaders,'more reader','more readers')} to reach 80%.`,
+      `- Pledges: ${stats.pledges} of ${CHALLENGE_PLEDGES}. Just ${plural(needPledges,'more pledge','more pledges')} to go.`,
+      `Reaching either goal gets us there!`);
+  }
+  lines.push('','See our class page with live progress and top readers:',classPageLink(stats),'',
+    `Not signed up yet? Register at https://${REGISTER_URL} and then log your reader's minutes and share your pledge page with family and friends.`,'','Thank you!');
+  return lines.join('\n');
+}
+
 function selectedStats() { return classStats().get($('rpClassSelect').value)||null; }
-function regeneratePost() {
+function applyClassState() {
   const stats=selectedStats();
   $('composer').hidden=!stats;
+  $('psComposer').hidden=!stats;
   document.querySelector('.class-picker').classList.toggle('chosen',!!stats);
-  if(!stats) return;
+  return stats;
+}
+function regeneratePost() {
+  const stats=applyClassState(); if(!stats) return;
   $('composerSub').textContent=`Message for ${classTitle(stats)} at ${stats.campus}. Edit anything you like, then copy it into WhatsApp.`;
   $('post').value=buildPost(stats,daysRemaining(readathonEndDate));
   $('copyStatus').textContent='';
 }
+function regenerateParentSquare() {
+  const stats=applyClassState(); if(!stats) return;
+  const days=daysRemaining(readathonEndDate);
+  $('psSubject').value=buildSubject(stats,days);
+  $('psBody').value=buildBody(stats,days);
+  $('psCopyStatus').textContent='';
+}
+function regenerateAll() { regeneratePost(); regenerateParentSquare(); }
 
-async function copyPost() {
-  const text=$('post').value;
+async function copyField(field, button, status, message) {
+  const text=field.value, label=button.dataset.label||(button.dataset.label=button.textContent);
   try {
     await navigator.clipboard.writeText(text);
   } catch {
     // Fallback for browsers without the async clipboard API (or non-secure contexts).
-    $('post').select(); document.execCommand('copy'); $('post').setSelectionRange(text.length,text.length);
+    field.select(); document.execCommand('copy'); field.setSelectionRange(text.length,text.length);
   }
-  $('copyStatus').textContent='Copied! Paste it into your WhatsApp group.';
-  $('copyPost').textContent='Copied ✓';
-  clearTimeout(copyPost.timer);
-  copyPost.timer=setTimeout(()=>{ $('copyPost').textContent='Copy message'; },2500);
+  status.textContent=message;
+  button.textContent='Copied ✓';
+  clearTimeout(button.copyTimer);
+  button.copyTimer=setTimeout(()=>{ button.textContent=label; },2500);
 }
 
-$('rpClassSelect').addEventListener('change',()=>{ saveRoomParentClass($('rpClassSelect').value); regeneratePost(); });
+$('rpClassSelect').addEventListener('change',()=>{ saveRoomParentClass($('rpClassSelect').value); regenerateAll(); });
 $('post').addEventListener('input',()=>{ $('copyStatus').textContent=''; });
 $('resetPost').addEventListener('click',regeneratePost);
-$('copyPost').addEventListener('click',copyPost);
+$('copyPost').addEventListener('click',()=>copyField($('post'),$('copyPost'),$('copyStatus'),'Copied! Paste it into your WhatsApp group.'));
+$('resetPs').addEventListener('click',regenerateParentSquare);
+['psSubject','psBody'].forEach(id=>$(id).addEventListener('input',()=>{ $('psCopyStatus').textContent=''; }));
+$('copyPsSubject').addEventListener('click',()=>copyField($('psSubject'),$('copyPsSubject'),$('psCopyStatus'),'Subject copied! Paste it into the ParentSquare subject line.'));
+$('copyPsBody').addEventListener('click',()=>copyField($('psBody'),$('copyPsBody'),$('psCopyStatus'),'Body copied! Paste it into the ParentSquare message.'));
 
 async function initialize(){
   await loadSnapshotsAndEnrollment();
@@ -90,6 +145,6 @@ async function initialize(){
   const key=enrollment.some(c=>classKey(c)===saved)?saved:'';
   $('rpClassSelect').innerHTML=classOptionsHtml(key);
   $('rpClassSelect').value=key;
-  regeneratePost();
+  regenerateAll();
 }
 initialize();

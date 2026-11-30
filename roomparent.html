@@ -32,7 +32,7 @@
     <section id="composer" class="panel composer" aria-labelledby="composerTitle" hidden>
       <div class="composer-head">
         <div>
-          <h2 id="composerTitle">Your message</h2>
+          <h2 id="composerTitle">WhatsApp message</h2>
           <p id="composerSub" class="roster-sub">Edit anything you like, then copy it into WhatsApp.</p>
         </div>
         <button id="resetPost" type="button" class="text-button">Reset message</button>
@@ -44,6 +44,27 @@
         <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
       </div>
       <p class="composer-tip">Tip: in WhatsApp, text between *asterisks* shows up <b>bold</b>.</p>
+    </section>
+
+    <section id="psComposer" class="panel composer" aria-labelledby="psTitle" hidden>
+      <div class="composer-head">
+        <div>
+          <h2 id="psTitle">ParentSquare post</h2>
+          <p id="psSub" class="roster-sub">Copy the subject and body into a new ParentSquare post.</p>
+        </div>
+        <button id="resetPs" type="button" class="text-button">Reset post</button>
+      </div>
+      <label class="field-label" for="psSubject">Subject</label>
+      <div class="subject-row">
+        <input id="psSubject" class="post-subject" type="text" spellcheck="true">
+        <button id="copyPsSubject" type="button" class="copy-button copy-small">Copy subject</button>
+      </div>
+      <label class="field-label" for="psBody">Body</label>
+      <textarea id="psBody" class="post-editor" rows="14" spellcheck="true"></textarea>
+      <div class="composer-actions">
+        <button id="copyPsBody" type="button" class="copy-button">Copy body</button>
+        <span id="psCopyStatus" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
     </section>
   </main>
   <footer><span>Small steps. Big stories.</span><span class="last-updated">Last updated: <time id="latestDate">—</time></span></footer>

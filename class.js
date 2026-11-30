@@ -9,6 +9,7 @@ function gradeRoster(c) {
 
 function renderChallenge(stats) {
   $('challengeMetBadge').hidden=!stats.met;
+  $('classChallengeName').textContent=`${stats.className} class progress for the 80-80 challenge`;
   document.querySelector('.class-challenge').classList.toggle('met',stats.met);
   renderClassRings(stats);
 }
