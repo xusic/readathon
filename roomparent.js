@@ -25,6 +25,8 @@ function daysLine(days) {
   return `⏳ *Only ${days} days left* in the Yu Ming Readathon!`;
 }
 const plural=(n,one,many)=>`${n} ${n===1?one:many}`;
+// Full link to the class page on whatever site this toolkit is opened from (e.g. https://www.yumingschool.com/car-tiger).
+function classPageLink(c) { return `${window.location.origin}${classUrl(c)}`; }
 
 function buildPost(stats, days) {
   const needReaders=Math.max(0,Math.ceil(stats.totalStudents*CHALLENGE_PARTICIPATION/100)-stats.readers);
@@ -43,6 +45,7 @@ function buildPost(stats, days) {
       `🙌 Pledges: ${stats.pledges} of ${CHALLENGE_PLEDGES}. Just *${plural(needPledges,'more pledge','more pledges')}* to go.`,
       `Hitting either one gets us there!`);
   }
+  lines.push('', `📊 See our class page with live progress and top readers: ${classPageLink(stats)}`);
   lines.push('', `👉 Not signed up yet? Register at ${REGISTER_URL} and then log your reader's minutes and share your pledge page with family and friends.`, '', 'Thank you! 💛');
   return lines.join('\n');
 }
