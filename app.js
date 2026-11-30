@@ -1,4 +1,4 @@
-// Home page: school goals, my class's 80-80 progress, the individual prize race, and links to every class page.
+// Home page: school goals, my class (80-80 progress + prize race), schoolwide top 10s, and links to every class page.
 const LEGACY_FILTER_STORAGE_KEY = 'yu-ming-readathon-filters-v1';
 let goals = { participationGoalPercent: 100, minutesGoal: 400000, dollarsGoal: 55000, dollarsRaised: null };
 
@@ -62,21 +62,35 @@ function renderMyClass(mine) {
 }
 
 // ---------- Prize race: top 3 in the prize group (same grade, same campus) ----------
-function prizeList(rows, field, unit, mineKey) {
+function prizeList(rows, field, unit) {
   const places=prizePlaces(rows,field);
   const winners=rows.filter(r=>places.has(readerKey(r))).sort((a,b)=>places.get(readerKey(a))-places.get(readerKey(b))||a.firstName.localeCompare(b.firstName));
   if(!winners.length) return `<li class="board-empty">No ${unit} logged yet. Be the first!</li>`;
   return winners.map(r=>{
     const place=places.get(readerKey(r));
-    return `<li class="board-row${classKey(r)===mineKey?' highlight':''}"><span class="prize-pill">${ORDINAL[place]}</span><span class="board-name">${escapeHtml(displayName(r))}<small>${escapeHtml(r.className)}</small></span><span class="board-minutes">${r[field].toLocaleString()}<small> ${unit}</small></span></li>`;
+    return `<li class="board-row"><span class="prize-pill">${ORDINAL[place]}</span><span class="board-name">${escapeHtml(displayName(r))}<small>${escapeHtml(r.className)}</small></span><span class="board-minutes">${r[field].toLocaleString()}<small> ${unit}</small></span></li>`;
   }).join('');
 }
 function renderPrizeRace(mine) {
   const rows=latestRows().filter(r=>sameGradeAndCampus(r,mine));
   $('prizeRaceTitle').textContent=`Prize race: ${gradeLabel(mine.grade)} at ${mine.campus}`;
-  $('prizeMinutes').innerHTML=prizeList(rows,'minutes','min',mine.key);
-  $('prizePledges').innerHTML=prizeList(rows,'pledges','pledges',mine.key);
+  $('prizeMinutes').innerHTML=prizeList(rows,'minutes','min');
+  $('prizePledges').innerHTML=prizeList(rows,'pledges','pledges');
   $('standingsLink').href=`${classUrl(mine)}#standings`;
+}
+
+// ---------- Schoolwide top 10 leaderboards (every campus and grade) ----------
+function topList(field, unit) {
+  const rows=latestRows().filter(r=>r[field]>0).sort((a,b)=>b[field]-a[field]||a.firstName.localeCompare(b.firstName));
+  if(!rows.length) return `<li class="board-empty">No ${unit} logged yet.</li>`;
+  return rows.slice(0,10).map(r=>{
+    const rank=1+rows.filter(o=>o[field]>r[field]).length; // ties share a rank
+    return `<li class="board-row"><span class="rank-badge${rank<=3?' top':''}">${rank}</span><span class="board-name">${escapeHtml(displayName(r))}<small>${escapeHtml(classShort(r))} · ${escapeHtml(r.campus)}</small></span><span class="board-minutes">${r[field].toLocaleString()}<small> ${unit}</small></span></li>`;
+  }).join('');
+}
+function renderTopBoards() {
+  $('topMinutes').innerHTML=topList('minutes','min');
+  $('topPledges').innerHTML=topList('pledges','pledges');
 }
 
 // ---------- All classes directory ----------
@@ -93,7 +107,7 @@ function render() {
   document.querySelector('.class-picker').classList.toggle('chosen',!!mine);
   $('classPickerLabel').textContent=mine?'My class':'Choose your class';
   $('myClassBody').hidden=!mine;
-  $('prizeRace').hidden=!mine;
+  renderTopBoards();
   renderAllClasses(mine?mine.key:'');
   if(!mine) return;
   renderMyClass(mine);

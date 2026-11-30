@@ -44,6 +44,7 @@
         <select id="classSelect" aria-labelledby="classPickerLabel"><option value="">Choose a class…</option></select>
       </div>
       <div id="myClassBody" class="my-class-body" hidden>
+        <div class="my-class-challenge">
         <div class="class-challenge-copy">
           <h3 class="my-class-heading">80-80 challenge <span id="challengeMetBadge" class="met-badge" hidden>✓ Met</span></h3>
           <p class="challenge-rule"><b>80%</b> of students logging minutes <b>or</b> <b>80</b> pledges.</p>
@@ -60,20 +61,36 @@
             <div class="ring-label"><strong id="pledgesRingValue">—</strong><span>of 80 pledges</span></div>
           </div>
         </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <div id="prizeRace" class="prize-race">
+          <div class="prize-race-head">
+            <div>
+              <h3 id="prizeRaceTitle" class="my-class-heading">Prize race</h3>
+              <p class="roster-sub">Top 3 in minutes and top 3 in pledges win individual prizes.</p>
+            </div>
+            <a id="standingsLink" class="class-link" href="/">See full standings <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="prize-columns">
+            <div><h4 class="prize-column-title">Most minutes</h4><ol id="prizeMinutes" class="board-list"></ol></div>
+            <div><h4 class="prize-column-title">Most pledges</h4><ol id="prizePledges" class="board-list"></ol></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="prizeRace" class="panel prize-race" aria-labelledby="prizeRaceTitle" hidden>
+    <section class="panel top-boards" aria-labelledby="topBoardsTitle">
       <div class="prize-race-head">
         <div>
-          <h2 id="prizeRaceTitle">Prize race</h2>
-          <p class="roster-sub">Top 3 in minutes and top 3 in pledges win individual prizes.</p>
+          <h2 id="topBoardsTitle">Yu Ming leaderboards</h2>
+          <p class="roster-sub">Top 10 students across every campus and grade.</p>
         </div>
-        <a id="standingsLink" class="class-link" href="/">See full standings <span aria-hidden="true">→</span></a>
       </div>
       <div class="prize-columns">
-        <div><h3 class="prize-column-title">Most minutes</h3><ol id="prizeMinutes" class="board-list"></ol></div>
-        <div><h3 class="prize-column-title">Most pledges</h3><ol id="prizePledges" class="board-list"></ol></div>
+        <div><h3 class="prize-column-title">Most minutes read</h3><ol id="topMinutes" class="board-list"></ol></div>
+        <div><h3 class="prize-column-title">Most pledges collected</h3><ol id="topPledges" class="board-list"></ol></div>
       </div>
     </section>
 
