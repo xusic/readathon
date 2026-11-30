@@ -150,3 +150,9 @@ function prizePlaces(list, field) {
 }
 const ORDINAL=['','1st','2nd','3rd'];
 function prizePill(place, what) { return place?` <span class="prize-pill" title="${ORDINAL[place]} in ${what} in the grade: prize qualifier">${ORDINAL[place]}</span>`:''; }
+
+// ---------- Home link: "/readathon" in production, "/" when running locally (node server.mjs) ----------
+// On www.yumingschool.com, "/" redirects to the main school site, so the dashboard lives at /readathon.
+const IS_LOCAL = ['localhost','127.0.0.1','[::1]','::1'].includes(window.location.hostname);
+const HOME_PATH = IS_LOCAL ? '/' : '/readathon';
+document.querySelectorAll('a[data-home]').forEach(a=>{ a.href=HOME_PATH; });
