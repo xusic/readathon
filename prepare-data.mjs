@@ -46,6 +46,13 @@ function nonnegativeCount(value, filename, columnName) {
   if(!Number.isInteger(count)||count<0)throw new Error(`${filename}: ${columnName} must contain a nonnegative whole number.`);
   return String(count);
 }
+function nonnegativeCents(value, filename, columnName) {
+  const text=String(value ?? '').trim().replaceAll(',','').replace(/^\$/,'');
+  if(!text)return 0;
+  const amount=Number(text);
+  if(!Number.isFinite(amount)||amount<0)throw new Error(`${filename}: ${columnName} must contain a nonnegative dollar amount.`);
+  return Math.round(amount*100);
+}
 function studentId(first, last, className, secret) {
   const identity = [first, last, className].map(value => value.trim().toLowerCase()).join('|');
   return createHmac('sha256', secret).update(identity).digest('hex').slice(0, 16);
@@ -100,17 +107,34 @@ export async function syncSanitizedData(projectRoot=root) {
   for(const filename of filenames) {
     if(!dateFromFilename(filename)){console.warn(`Skipping invalid dated CSV filename: ${filename}`);continue;}
     try {
-      const count=await sanitizeFile(sourceDir,outputDir,filename,idSecret);
-      console.log(`Sanitized ${filename}: ${count} student rows -> site-data/${filename}`);
+      const result=await sanitizeFile(sourceDir,outputDir,filename,idSecret);
+      console.log(`Sanitized ${filename}: ${result} student rows -> site-data/${filename}`);
       updated++;
     } catch(error) {
       console.error(`Could not sanitize ${filename}: ${error.message}`);
     }
   }
   const publicNames=(await readdir(outputDir)).filter(name=>datePattern.test(name)&&dateFromFilename(name)).sort();
-  const snapshots=await Promise.all(publicNames.map(async filename=>({
-    date:dateFromFilename(filename),filename,csv:await readFile(path.join(outputDir,filename),'utf8')
-  })));
+  const snapshots=await Promise.all(publicNames.map(async filename=>{
+    let source;
+    try { source=await readFile(path.join(sourceDir,filename),'utf8'); }
+    catch(error) { if(error.code!=='ENOENT')throw error; }
+    if(!source)return {date:dateFromFilename(filename),filename,dollarsRaised:null,csv:await readFile(path.join(outputDir,filename),'utf8')};
+    const rows=parseCsv(source);
+    const headers=(rows[0]||[]).map(value=>String(value||'').replace(/^\uFEFF/,'').trim().toLowerCase());
+    const onlineDollars=headers.indexOf('online donation $');
+    const offlineDollars=headers.indexOf('offline donation $');
+    let dollarsRaisedCents=0;
+    if(onlineDollars>=0||offlineDollars>=0) for(const cells of rows.slice(1)) {
+      const last=String(cells[headers.indexOf('last name')]||'').trim();
+      const first=String(cells[headers.indexOf('first name')]||'').trim();
+      const className=String(cells[headers.indexOf('class name')]||'').trim();
+      if(/^total$/i.test(last)||/^total$/i.test(className)||(!first&&!last&&!className)||!first||!last||!className)continue;
+      if(onlineDollars>=0)dollarsRaisedCents+=nonnegativeCents(cells[onlineDollars],filename,'Online Donation $');
+      if(offlineDollars>=0)dollarsRaisedCents+=nonnegativeCents(cells[offlineDollars],filename,'Offline Donation $');
+    }
+    return {date:dateFromFilename(filename),filename,dollarsRaised:dollarsRaisedCents/100,csv:await readFile(path.join(outputDir,filename),'utf8')};
+  }));
   await writeFile(path.join(outputDir,'snapshots.json'),JSON.stringify(snapshots,null,2)+'\n','utf8');
   console.log(`Updated site-data/snapshots.json with ${snapshots.length} dated file(s).`);
   return updated;

@@ -117,9 +117,10 @@ function render() {
 $('classSelect').addEventListener('change',()=>{ saveClass($('classSelect').value); render(); });
 
 async function initialize(){
-  await loadSnapshotsAndEnrollment();
+  const dollarsRaised=await loadSnapshotsAndEnrollment();
   try { const response=await fetch('/site-data/goals.json'); if(!response.ok) throw new Error('Could not read goals.'); goals={...goals,...await response.json()}; }
   catch(error) { console.error('Could not read school-wide goals:',error); }
+  if(typeof dollarsRaised==='number')goals.dollarsRaised=dollarsRaised;
   populateClassSelect(readSavedClass());
   render();
 }
