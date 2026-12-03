@@ -2,7 +2,7 @@
 const CLASS_STORAGE_KEY = 'yu-ming-readathon-class-v1';
 const CAMPUS_NAMES = { MLK: 'MLK', CHE: 'Chestnut', ADE: 'Adeline', CAR: 'Carolyn' };
 const $ = (id) => document.getElementById(id);
-const CHALLENGE_PARTICIPATION = 80; // percent of enrolled students logging minutes
+const CHALLENGE_PARTICIPATION = 80; // percent of enrolled students signed up
 const CHALLENGE_PLEDGES = 80;       // total pledges for the class
 
 let snapshots = {};
@@ -128,10 +128,10 @@ async function loadSnapshotsAndEnrollment() {
 // ---------- 80-80 class rings (same markup/IDs on the home page and class pages) ----------
 function renderClassRings(stats) {
   const participation=Math.round(stats.participation);
-  setRing($('readersRingProgress'),stats.participation/CHALLENGE_PARTICIPATION*100);
+  setRing($('readersRingProgress'),stats.participation);
   $('readersRingValue').textContent=`${participation}%`;
-  $('readersRingSub').textContent=`${stats.signedUp} of ${stats.totalStudents} signed up`;
-  $('readersRing').setAttribute('aria-label',`${stats.signedUp} of ${stats.totalStudents} students signed up (${participation}%), goal 80%`);
+  $('readersRingSub').textContent=`${stats.signedUp} of ${stats.totalStudents} participating`;
+  $('readersRing').setAttribute('aria-label',`${stats.signedUp} of ${stats.totalStudents} students participating (${participation}%), goal 80%`);
   setRing($('pledgesRingProgress'),stats.pledges/CHALLENGE_PLEDGES*100);
   $('pledgesRingValue').textContent=stats.pledges.toLocaleString();
   $('pledgesRing').setAttribute('aria-label',`${stats.pledges} of 80 pledges`);
