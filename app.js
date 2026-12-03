@@ -62,8 +62,8 @@ function renderMyClass(mine) {
 }
 
 // ---------- Prize race: top 3 in the prize group (same grade, same campus) ----------
-function prizeList(rows, field, unit) {
-  const places=prizePlaces(rows,field);
+function prizeList(rows, field, unit, maxPlaces) {
+  const places=prizePlaces(rows,field,maxPlaces);
   const winners=rows.filter(r=>places.has(readerKey(r))).sort((a,b)=>places.get(readerKey(a))-places.get(readerKey(b))||a.firstName.localeCompare(b.firstName));
   if(!winners.length) return `<li class="board-empty">No ${unit} logged yet. Be the first!</li>`;
   return winners.map(r=>{
@@ -73,9 +73,11 @@ function prizeList(rows, field, unit) {
 }
 function renderPrizeRace(mine) {
   const rows=latestRows().filter(r=>sameGradeAndCampus(r,mine));
+  const classCount=enrollment.filter(c=>sameGradeAndCampus(c,mine)).length;
+  const maxPlaces=classCount===3?5:3;
   $('prizeRaceTitle').textContent=`Prize race: ${gradeLabel(mine.grade)} at ${mine.campus}`;
-  $('prizeMinutes').innerHTML=prizeList(rows,'minutes','min');
-  $('prizePledges').innerHTML=prizeList(rows,'pledges','pledges');
+  $('prizeMinutes').innerHTML=prizeList(rows,'minutes','min',maxPlaces);
+  $('prizePledges').innerHTML=prizeList(rows,'pledges','pledges',maxPlaces);
   $('standingsLink').href=`${classUrl(mine)}#standings`;
 }
 

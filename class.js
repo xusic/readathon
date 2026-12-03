@@ -19,7 +19,8 @@ function renderRoster() {
   const gradeClasses=enrollment.filter(c=>sameGradeAndCampus(c,currentClass)).sort(sortClasses);
   // "Active" = has logged minutes or collected at least one pledge.
   const active=gradeRoster(currentClass).filter(r=>r.minutes>0||r.pledges>0);
-  const minutePlaces=prizePlaces(active,'minutes'), pledgePlaces=prizePlaces(active,'pledges');
+  const maxPlaces=gradeClasses.length===3?5:3;
+  const minutePlaces=prizePlaces(active,'minutes',maxPlaces), pledgePlaces=prizePlaces(active,'pledges',maxPlaces);
   const primary=sortBy, secondary=sortBy==='minutes'?'pledges':'minutes';
   active.sort((a,b)=>b[primary]-a[primary]||b[secondary]-a[secondary]||a.firstName.localeCompare(b.firstName));
   document.querySelectorAll('.sort-button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.sort===sortBy)));
@@ -29,6 +30,7 @@ function renderRoster() {
   const names=gradeClasses.map(c=>c.className);
   $('rosterTitle').textContent=`${gradeLabel(grade)} students at ${campus}`;
   $('rosterSub').textContent=names.length>1?`${names.slice(0,-1).join(', ')} and ${names.at(-1)} classes`:`${names[0]||currentClass.className} class`;
+  $('prizeNoteText').textContent=`Top ${maxPlaces} in minutes and top ${maxPlaces} in pledges in this grade qualify for individual prizes.`;
   $('rosterBody').innerHTML=active.length
     ? active.map((r,i)=>{
         const key=readerKey(r), mine=classKey(r)===mineKey;

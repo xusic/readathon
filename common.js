@@ -141,16 +141,16 @@ function renderClassRings(stats) {
 function previousDate() { return Object.keys(snapshots).sort().at(-2) || ''; }
 function sameGradeAndCampus(r, c) { return r.campusCode===c.campusCode&&r.grade===c.grade; }
 // Prize place = 1 + number of students with a strictly higher value, so ties share a place.
-function prizePlaces(list, field) {
+function prizePlaces(list, field, maxPlaces=3) {
   const places=new Map();
   for(const r of list) {
     if(!(r[field]>0)) continue;
     const place=1+list.filter(o=>o[field]>r[field]).length;
-    if(place<=3) places.set(readerKey(r),place);
+    if(place<=maxPlaces) places.set(readerKey(r),place);
   }
   return places;
 }
-const ORDINAL=['','1st','2nd','3rd'];
+const ORDINAL=['','1st','2nd','3rd','4th','5th'];
 function prizePill(place, what) { return place?` <span class="prize-pill" title="${ORDINAL[place]} in ${what} in the grade: prize qualifier">${ORDINAL[place]}</span>`:''; }
 
 // ---------- Home link: "/readathon" in production, "/" when running locally (node server.mjs) ----------
