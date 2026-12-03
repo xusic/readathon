@@ -117,10 +117,10 @@ function setRing(circle, percent) {
 // ---------- Loading ----------
 async function loadSnapshotsAndEnrollment() {
   let dollarsRaised=null;
-  try { const response=await fetch('/site-data/snapshots.json'); if(!response.ok) throw new Error('Could not read sanitized website data.'); const files=await response.json();
+  try { const response=await fetch('/site-data/snapshots.json',{cache:'no-store'}); if(!response.ok) throw new Error('Could not read sanitized website data.'); const files=await response.json();
     for(const item of files){if(typeof item.dollarsRaised==='number'&&Number.isFinite(item.dollarsRaised))dollarsRaised=item.dollarsRaised;try{snapshots[item.date]=parseImport(item.csv);}catch(error){console.warn(`Skipping ${item.filename}: ${error.message}`);}}
   } catch(error) { console.error('Could not read sanitized website data:',error); }
-  try { const response=await fetch('/site-data/enrollment.csv'); if(!response.ok) throw new Error('Could not read class enrollment totals.'); enrollment=parseEnrollment(await response.text()); }
+  try { const response=await fetch('/site-data/enrollment.csv',{cache:'no-store'}); if(!response.ok) throw new Error('Could not read class enrollment totals.'); enrollment=parseEnrollment(await response.text()); }
   catch(error) { console.error('Could not read class enrollment totals:',error); }
   return dollarsRaised;
 }

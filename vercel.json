@@ -27,5 +27,16 @@
       "destination": "/class.html"
     }
   ],
+  "headers": [
+    {
+      "source": "/site-data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
   "trailingSlash": false
 }

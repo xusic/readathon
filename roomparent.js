@@ -135,7 +135,7 @@ $('copyPsBody').addEventListener('click',()=>copyField($('psBody'),$('copyPsBody
 
 async function initialize(){
   await loadSnapshotsAndEnrollment();
-  try { const response=await fetch('/site-data/goals.json'); if(response.ok) readathonEndDate=(await response.json()).endDate||null; }
+  try { const response=await fetch('/site-data/goals.json',{cache:'no-store'}); if(response.ok) readathonEndDate=(await response.json()).endDate||null; }
   catch(error) { console.error('Could not read the readathon end date:',error); }
   const date=currentDate();
   $('latestDate').textContent=date?prettyDate(date,{month:'short',day:'numeric',year:'numeric'}):'—';
