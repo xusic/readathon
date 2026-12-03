@@ -84,13 +84,13 @@ function byMinutes(a,b) { return b.minutes-a.minutes||a.firstName.localeCompare(
 
 // Class totals for the latest snapshot, joined to enrollment.
 function classStats() {
-  const stats=new Map(enrollment.map(c=>[classKey(c),{...c,key:classKey(c),minutes:0,readers:0,pledges:0}]));
+  const stats=new Map(enrollment.map(c=>[classKey(c),{...c,key:classKey(c),minutes:0,readers:0,signedUp:0,pledges:0}]));
   for(const r of latestRows()) {
     const s=stats.get(classKey(r)); if(!s) continue;
-    s.minutes+=r.minutes; s.pledges+=r.pledges; if(r.minutes>0) s.readers++;
+    s.signedUp++; s.minutes+=r.minutes; s.pledges+=r.pledges; if(r.minutes>0) s.readers++;
   }
   for(const s of stats.values()) {
-    s.participation=s.totalStudents?100*s.readers/s.totalStudents:0;
+    s.participation=s.totalStudents?100*s.signedUp/s.totalStudents:0;
     s.met=s.participation>=CHALLENGE_PARTICIPATION||s.pledges>=CHALLENGE_PLEDGES;
   }
   return stats;
@@ -130,8 +130,8 @@ function renderClassRings(stats) {
   const participation=Math.round(stats.participation);
   setRing($('readersRingProgress'),stats.participation/CHALLENGE_PARTICIPATION*100);
   $('readersRingValue').textContent=`${participation}%`;
-  $('readersRingSub').textContent=`${stats.readers} of ${stats.totalStudents} reading`;
-  $('readersRing').setAttribute('aria-label',`${stats.readers} of ${stats.totalStudents} students logging minutes (${participation}%), goal 80%`);
+  $('readersRingSub').textContent=`${stats.signedUp} of ${stats.totalStudents} signed up`;
+  $('readersRing').setAttribute('aria-label',`${stats.signedUp} of ${stats.totalStudents} students signed up (${participation}%), goal 80%`);
   setRing($('pledgesRingProgress'),stats.pledges/CHALLENGE_PLEDGES*100);
   $('pledgesRingValue').textContent=stats.pledges.toLocaleString();
   $('pledgesRing').setAttribute('aria-label',`${stats.pledges} of 80 pledges`);

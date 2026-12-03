@@ -29,19 +29,19 @@ const plural=(n,one,many)=>`${n} ${n===1?one:many}`;
 function classPageLink(c) { return `${window.location.origin}${classUrl(c)}`; }
 
 function buildPost(stats, days) {
-  const needReaders=Math.max(0,Math.ceil(stats.totalStudents*CHALLENGE_PARTICIPATION/100)-stats.readers);
+  const needSignUps=Math.max(0,Math.ceil(stats.totalStudents*CHALLENGE_PARTICIPATION/100)-stats.signedUp);
   const needPledges=Math.max(0,CHALLENGE_PLEDGES-stats.pledges);
   const pct=Math.round(stats.participation);
   const asOf=currentDate()?` as of ${prettyDate(currentDate())}`:'';
   const lines=[`📚 *${classTitle(stats)} Readathon update*`, daysLine(days), ''];
   if(stats.met) {
     lines.push(`🎉 We've met the *80-80 challenge*! Amazing work, ${stats.className} families!`,
-      `✅ Reading: ${stats.readers} of ${stats.totalStudents} students logging minutes (${pct}%)`,
+      `✅ Sign-ups: ${stats.signedUp} of ${stats.totalStudents} students (${pct}%)`,
       `🙌 Pledges: ${stats.pledges} so far`,
       '', `Let's keep the reading going${days!==null&&days>=0?' to the finish line':''}! 💪`);
   } else {
     lines.push(`Our class is working toward the *80-80 challenge* 🎯 (80% participation or 80 pledges received). Reaching either goal gets us there! How we're doing${asOf}:`,
-      `✅ Reading: ${stats.readers} of ${stats.totalStudents} students logging minutes (${pct}%). We need *${plural(needReaders,'more reader','more readers')}* to reach 80%.`,
+      `✅ Sign-ups: ${stats.signedUp} of ${stats.totalStudents} students (${pct}%). We need *${plural(needSignUps,'more student to sign up','more students to sign up')}* to reach 80%.`,
       `🙌 Pledges: ${stats.pledges} of ${CHALLENGE_PLEDGES}. Just *${plural(needPledges,'more pledge','more pledges')}* to go.`);
   }
   lines.push('', `📊 See our class page with live progress and top readers: ${classPageLink(stats)}`);
@@ -63,7 +63,7 @@ function buildSubject(stats, days) {
   return `${plural(days,'day','days')} left in the Readathon: ${goal}`;
 }
 function buildBody(stats, days) {
-  const needReaders=Math.max(0,Math.ceil(stats.totalStudents*CHALLENGE_PARTICIPATION/100)-stats.readers);
+  const needSignUps=Math.max(0,Math.ceil(stats.totalStudents*CHALLENGE_PARTICIPATION/100)-stats.signedUp);
   const needPledges=Math.max(0,CHALLENGE_PLEDGES-stats.pledges);
   const pct=Math.round(stats.participation);
   const asOf=currentDate()?` as of ${prettyDate(currentDate())}`:'';
@@ -75,11 +75,11 @@ function buildBody(stats, days) {
   const lines=[`Hi ${stats.className} families,`,'',timing,''];
   if(stats.met) {
     lines.push(`Our class has met the 80-80 challenge! Thank you for all the reading and support.`,
-      `- Reading: ${stats.readers} of ${stats.totalStudents} students are logging minutes (${pct}%)`,
+      `- Sign-ups: ${stats.signedUp} of ${stats.totalStudents} students (${pct}%)`,
       `- Pledges: ${stats.pledges} so far`,'',`Let's keep the reading going!`);
   } else {
     lines.push(`Our class is working toward the 80-80 challenge (80% participation or 80 pledges received). Reaching either goal gets us there! How we're doing${asOf}:`,
-      `- Reading: ${stats.readers} of ${stats.totalStudents} students are logging minutes (${pct}%). We need ${plural(needReaders,'more reader','more readers')} to reach 80%.`,
+      `- Sign-ups: ${stats.signedUp} of ${stats.totalStudents} students (${pct}%). We need ${plural(needSignUps,'more student to sign up','more students to sign up')} to reach 80%.`,
       `- Pledges: ${stats.pledges} of ${CHALLENGE_PLEDGES}. Just ${plural(needPledges,'more pledge','more pledges')} to go.`);
   }
   lines.push('','See our class page with live progress and top readers:',classPageLink(stats),'',
